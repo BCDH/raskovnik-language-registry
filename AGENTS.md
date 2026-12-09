@@ -14,6 +14,14 @@ The XAR contains only registry.xml, manifest.xml, post-install.xq, and generated
 
 Do not print credentials or publish/deploy without authorization. Keep Markdown paragraphs and list items on one physical source line.
 
+## Dependency and security maintenance
+
+At the start of Raskovnik work, check the latest [workspace maintenance queue](https://github.com/ttasovac/dotfiles/issues?q=is%3Aissue+%22Raskovnik+workspace+maintenance%22) alongside the Git review. Surface urgent findings and anything that affects the current task. If the evidence is missing, stale, or inaccessible, say so. Routine unrelated work can continue.
+
+Before publishing or promoting an affected component, verify fresh evidence for the exact artifact and target environment. Record the observed version, advisory or support status, applicability, compatible fix or mitigation, and owner. Include inherited findings. Do not publish or promote with missing required evidence or unresolved applicable high or critical findings without the maintainer's explicit acceptance for the exact candidate and environment. Divergence from a supported release requires a separate compatibility decision. Alerting and update PRs do not authorize a merge, release, upgrade, or deployment.
+
+Track Python, Maven, and build-plugin dependencies, including dependencies used only during packaging. Treat reviewed Lex-0 and IANA/ISO snapshots as a separate standards refresh, not as package security upgrades. Keep normal validation and packaging offline, preserve provenance and checksums, and coordinate schema acceptance with the backend. Run `make check` and `make package` on an isolated copy for tooling and standards updates.
+
 ## Workspace Git review
 
 When working in the `raskovnik-fullstack` workspace, use `dotfiles/code/workspaces/raskovnik-fullstack.code-workspace` as the source of truth for workspace membership. It currently lists `raskovnik-dictionaries`, `raskovnik-backend`, `raskovnik-frontend`, `dotfiles`, `exist-algolia-index`, and `raskovnik-language-registry`.

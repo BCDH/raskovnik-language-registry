@@ -11,7 +11,7 @@ make check
 make package
 ```
 
-Requirements: Python 3.10+, Jing, xmllint, Java, and Maven. Maven plugin dependencies must be available locally; provision them once with `mvn dependency:go-offline`. Ordinary builds are offline and need no sibling checkout. `make package` writes a validated XAR under `target/` and its companion release JSON at `dist/release.json`. Generated files are ignored. `mvn -o package` independently validates the master before assembly and verifies archive contents afterward.
+Requirements: Python 3.10+, Jing, xmllint, Java, and Maven. Maven plugin dependencies must be available locally; provision them once with `make provision`. Ordinary builds are offline and need no sibling checkout. `make package` writes a validated XAR under `target/` and its companion release JSON at `dist/release.json`. Generated files are ignored. `mvn -o package` independently validates the master before assembly and verifies archive contents afterward.
 
 Edit labels in place and preserve node and source-record IDs, canonical tags, source-record links, and display nesting. Every selectable node requires Serbian, English, and German names; nonselectable ancestors require English and may omit the other two. Explicit private tags have registered bases. Exact identifiers must not absorb broader or narrower supporting evidence; `note[@type='excludedExactIdentifier']` preserves reviewed exclusions. Node notes explain scope, ambiguity, rejected mappings, or other exceptional decisions that cannot be inferred from the encoded data. Record procedural history in concise dated revision entries and Git; do not repeat approval assurances or general policy on each node.
 

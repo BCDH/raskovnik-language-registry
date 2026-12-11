@@ -19,5 +19,5 @@ jobs:
           cache: maven
       - run: sudo apt-get update && sudo apt-get install -y jing libxml2-utils
       - name: Provision Maven dependencies for offline package checks
-        run: mvn -B dependency:go-offline
+        run: make provision MVN='mvn -B'
       - run: make package MVN='mvn -B'

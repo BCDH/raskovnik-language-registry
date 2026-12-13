@@ -1,5 +1,11 @@
 name: Registry validation and package
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+    tags: ['**']
+  pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
 jobs:

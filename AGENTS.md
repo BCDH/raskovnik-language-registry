@@ -24,6 +24,14 @@ Before publishing or promoting an affected component, verify fresh evidence for 
 
 Track Python, Maven, and build-plugin dependencies, including dependencies used only during packaging. Treat reviewed Lex-0 and IANA/ISO snapshots as a separate standards refresh, not as package security upgrades. Keep normal validation and packaging offline, preserve provenance and checksums, and coordinate schema acceptance with the backend. Run `make check` and `make package` on an isolated copy for tooling and standards updates.
 
+### Routine dependency updates
+
+Group compatible patch and minor updates by repository and package ecosystem. Start from the current integration branch. Check each update with its prerequisites in isolation where practical, then test the combined result. Keep one focused commit per update when preparing changes manually. Reuse a suitable grouped Dependabot PR.
+
+Open one PR per compatible batch. Run the full applicable CI suite on the combined candidate and keep required post-merge checks. Avoid separate PRs just to repeat the same checks. Split out major upgrades, urgent security fixes and changes that need independent compatibility review. Record the reason for each deferral and what would unblock it. Keep all release and deployment gates in force.
+
+Target `main`. Run the offline checks above and inspect the packaged XAR and manifest. Keep standards refreshes separate. CI runs on PRs, pushes to `main` and tags. Use manual dispatch for a standalone branch check.
+
 ## Workspace Git review
 
 At every Raskovnik start or resume, review all repos in `dotfiles/code/workspaces/raskovnik-fullstack.code-workspace` yourself. A clean tree or synced upstream cannot prove integration.

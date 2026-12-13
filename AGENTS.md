@@ -32,6 +32,16 @@ Open one PR per compatible batch. Run the full applicable CI suite on the combin
 
 Target `main`. Run the offline checks above and inspect the packaged XAR and manifest. Keep standards refreshes separate. CI runs on PRs, pushes to `main` and tags. Use manual dispatch for a standalone branch check.
 
+## Branches first
+
+For Raskovnik work, use a topic branch in the primary checkout listed in the workspace. This includes routine development, maintenance, dependency updates and experiments. Preserve unfinished branches and local edits. Never automatically stash, reset or discard work to switch branches.
+
+Use a temporary linked worktree only when a task needs simultaneous checkouts, incompatible build environments or isolation to protect existing changes. Before creating it, announce the reason, branch or detached commit, exact path and expected lifetime. Advance notice is sufficient under this policy. Use `~/Development/ttasovac/.worktrees/<repository>/<task>/`.
+
+At task completion, remove every temporary worktree you created after verifying preservation. Check for active use, locks, Git operations, staged and unstaged changes, untracked files and valuable ignored files. Confirm that all work to keep, including detached commits and any unique commits in the worktree reflog, is preserved on retained branches or in a verified backup.
+
+Run `git worktree remove` without force from the primary checkout. Verify the remaining checkouts with `git worktree list` and confirm that the branches are intact. If work is unfinished or safe removal is blocked, report the path, branch or commit, reason and remaining cleanup at handoff. Flag unexpected or abandoned worktrees during workspace review. Branch deletion requires separate authorization.
+
 ## Workspace Git review
 
 At every Raskovnik start or resume, review all repos in `dotfiles/code/workspaces/raskovnik-fullstack.code-workspace` yourself. A clean tree or synced upstream cannot prove integration.

@@ -30,11 +30,15 @@ Before publishing or promoting an affected component, verify fresh evidence for 
 
 Track Python, Maven, and build-plugin dependencies, including dependencies used only during packaging. Treat reviewed Lex-0 and IANA/ISO snapshots as a separate standards refresh, not as package security upgrades. Keep normal validation and packaging offline, preserve provenance and checksums, and coordinate schema acceptance with the backend. Run `make check` and `make package` on an isolated copy for tooling and standards updates.
 
+## Integration and CI efficiency
+
+Identify the target, CI triggers, required checks and deployment effects before pushing. Assemble related changes in focused commits locally. Run inexpensive checks first and avoid intermediate pushes that repeat expensive validation. Reuse an existing PR when suitable. Keep unrelated work, urgent fixes and independently deployable changes separate.
+
+Review changes independently. Reuse evidence only within its tested revision, base, environment and scope. Diagnose shared failures once. Use one PR per coherent batch where PRs apply. Run the full applicable suite on the combined candidate and retain required post-merge checks. Confirm the head and target before merging. Verify integration and recheck source tips before closing superseded PRs. Record validation runs, deferrals and what would unblock them. Preserve all authorization, release and deployment gates.
+
 ### Routine dependency updates
 
-Group compatible patch and minor updates by repository and package ecosystem. Start from the current integration branch. Check each update with its prerequisites in isolation where practical, then test the combined result. Keep one focused commit per update when preparing changes manually. Reuse a suitable grouped Dependabot PR.
-
-Open one PR per compatible batch. Run the full applicable CI suite on the combined candidate and keep required post-merge checks. Avoid separate PRs just to repeat the same checks. Split out major upgrades, urgent security fixes and changes that need independent compatibility review. Record the reason for each deferral and what would unblock it. Keep all release and deployment gates in force.
+Start from the current integration branch. Prefer grouped patch and minor updates within each ecosystem. Review direct and transitive lockfile changes, including hidden major upgrades, and confirm actual test coverage. Test updates with their prerequisites in isolation where practical. Compatible updates across ecosystems may share validation after individual review, including separately assessed majors. Keep security fixes distinct from routine updates in tracking and commits. Separate any changes that require independent validation or rollback.
 
 Target `main`. Run the offline checks above and inspect the packaged XAR and manifest. Keep standards refreshes separate. CI runs on PRs, pushes to `main` and tags. Use manual dispatch for a standalone branch check.
 

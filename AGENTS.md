@@ -38,6 +38,8 @@ Open one PR per compatible batch. Run the full applicable CI suite on the combin
 
 Target `main`. Run the offline checks above and inspect the packaged XAR and manifest. Keep standards refreshes separate. CI runs on PRs, pushes to `main` and tags. Use manual dispatch for a standalone branch check.
 
+On ordinary pushes and PRs to `main`, [the CI classifier](scripts/ci_scope.py) selects lightweight validation only for regular Markdown files in its root guide list or under `docs/`. Mixed changes, uncertain comparisons and release or hotfix PRs run full validation. The registry references `docs/geography-coverage-plan.md`, so changes there always run full validation. Tags and manual runs always use the full suite. Run `python3 -B scripts/test_ci_scope.py` to test the selection rules.
+
 ## Branches first
 
 For Raskovnik work, use a topic branch in the primary checkout listed in the workspace. This includes routine development, maintenance, dependency updates and experiments. Preserve unfinished branches and local edits. Never automatically stash, reset or discard work to switch branches.

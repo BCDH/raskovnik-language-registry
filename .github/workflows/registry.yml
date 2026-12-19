@@ -1,7 +1,7 @@
 name: Registry validation and package
 on:
   push:
-    branches: [main]
+    branches: [dev, main]
     tags: ['**']
   pull_request:
   workflow_dispatch:
@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 0
       - name: Classify changes
         id: scope
-        run: python3 -B scripts/ci_scope.py main
+        run: python3 -B scripts/ci_scope.py dev
       - name: Test CI selection
         run: python3 -B scripts/test_ci_scope.py
       - uses: actions/setup-python@v7

@@ -1,5 +1,7 @@
 # Raskovnik language registry
 
+Branch from `dev` and submit reviewed changes to `dev`. The language editor will switch from registry `main` to `dev` during its coordinated rollout. Until then, check the target of existing reviews and migrate drafts through the editor before submission. Merging into `dev` does not publish a registry. After separate authorization, fast-forward `main` to the reviewed commit, verify the full package workflow there and publish from that exact revision.
+
 Edit [registry/registry.xml](registry/registry.xml). It is the authoritative TEI Lex-0 language registry: classification, names, identifiers, representative locations, count-free source-label mappings, and provenance. Dictionary entries, evidence, occurrence counts, and authorization belong to the backend.
 
 ## Edit and validate
@@ -29,7 +31,7 @@ Glottolog, CLDR, Wikidata, the cited ISJ.PERSJ language catalog, and review prov
 
 The XAR contains `registry.xml`, manifest format 4, the installation hook, and four generated EXPath/eXist descriptors. It depends on `raskovnik-data-core` and installs under `/db/apps/raskovnik-data/metadata/languages`.
 
-Before the first format 4 installation, complete the paired app-and-registry cutover described in the [backend instructions](https://github.com/ttasovac/raskovnik-backend/blob/master/docs/language-registry-compatibility.md#local-development-before-publication). Once format 4 is installed, run `infra ras-loc registry:install` for local registry updates. It advances the local version when needed, packages the current source, checks it against installed dictionaries, installs only the registry, refreshes prepared language summaries, and verifies the local APIs. It does not publish a GitHub release or deploy staging. The backend command behind the shortcut is `./scripts/exist-local.sh --registry-xar <xar> --registry-manifest dist/release.json install-registry`; `registry-state` reports the installed version and content hash without changing it.
+Before the first format 4 installation, complete the paired app-and-registry cutover described in the [backend instructions](https://github.com/ttasovac/raskovnik-backend/blob/dev/docs/language-registry-compatibility.md#local-development-before-publication). Once format 4 is installed, run `infra ras-loc registry:install` for local registry updates. It advances the local version when needed, packages the current source, checks it against installed dictionaries, installs only the registry, refreshes prepared language summaries, and verifies the local APIs. It does not publish a GitHub release or deploy staging. The backend command behind the shortcut is `./scripts/exist-local.sh --registry-xar <xar> --registry-manifest dist/release.json install-registry`; `registry-state` reports the installed version and content hash without changing it.
 
 Publish the XAR and `dist/release.json` together from this repository when a release is authorized. Backend release sets select the exact registry release with `prepare-release.sh --assemble-release-set --registry-release <tag>` and own installation, verification, rollback, and frontend cache clearing. There is no standalone deployment script here.
 
